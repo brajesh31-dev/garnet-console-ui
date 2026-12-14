@@ -5,9 +5,30 @@
   "type": "module",
   "license": "MIT",
   "author": "Brajesh Kumar",
-  "repository": {"type":"git","url":"https://github.com/brajesh31-dev/garnet-console-ui.git"},
-  "exports": {".": "./target-reel/target-reel.js", "./target-reel": "./target-reel/target-reel.js"},
-  "files": ["target-reel/target-reel.js", "README.md", "LICENSE"],
-  "engines": {"node":">=22"},
-  "scripts": {"test":"node --test tests/contracts.test.mjs","test:browser":"node tests/chromium.mjs","test:packages":"node tests/packages.mjs"}
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/brajesh31-dev/garnet-console-ui.git"
+  },
+  "exports": {
+    ".": "./garnet-console-ui.js",
+    "./target-reel": "./target-reel/target-reel.js",
+    "./exposure-ledger": "./exposure-ledger/exposure-ledger.js",
+    "./azimuth-offset": "./azimuth-offset/azimuth-offset.js"
+  },
+  "files": [
+    "garnet-console-ui.js",
+    "target-reel/target-reel.js",
+    "exposure-ledger/exposure-ledger.js",
+    "azimuth-offset/azimuth-offset.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test tests/contracts.test.mjs",
+    "test:browser": "node tests/chromium.mjs",
+    "test:packages": "node tests/packages.mjs"
+  }
 }
