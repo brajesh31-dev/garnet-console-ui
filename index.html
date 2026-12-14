@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#efdcce">
 <meta name="description" content="Original astronomy workstation controls with lacquer and brass detail, native input, and practical coordinate lookup.">
-<title>Garnet Console UI</title><link rel="stylesheet" href="./gallery.css"><script type="module" src="./target-reel/target-reel.js"></script>
+<title>Garnet Console UI</title><link rel="stylesheet" href="./gallery.css"><script type="module" src="./garnet-console-ui.js"></script>
 </head><body>
 <header class="mast">
  <span class="kicker">GARNET CONSOLE · OBSERVATION WORKSTATION</span>
@@ -15,9 +15,13 @@
  <div class="entry-header"><div><div class="kicker">01 · TARGET REEL</div><h2 id="reel-title">Look up coordinates</h2></div><a href="./target-reel/">Standalone demo</a></div>
  <garnet-target-reel target="vellum" precision="2"></garnet-target-reel>
 </section>
-<section class="notes" aria-labelledby="studies"><h2 id="studies">Observing notebook</h2><p>Proposed instruments, not yet implemented.</p>
- <dl><dt>Exposure Ledger</dt><dd>Calculate the integration time and total wall-clock capture time for an exposure series.</dd>
- <dt>Azimuth Offset</dt><dd>Find the shortest signed turn between two headings without changing either bearing.</dd></dl>
+<section class="notes" aria-labelledby="ledger-title">
+ <div class="entry-header"><div><div class="kicker">02 · EXPOSURE LEDGER</div><h2 id="ledger-title">Plan a frame series</h2></div><a href="./exposure-ledger/">Standalone demo</a></div>
+ <garnet-exposure-ledger></garnet-exposure-ledger>
+</section>
+<section class="notes" aria-labelledby="azimuth-title">
+ <div class="entry-header"><div><div class="kicker">03 · AZIMUTH OFFSET</div><h2 id="azimuth-title">Compare two bearings</h2></div><a href="./azimuth-offset/">Standalone demo</a></div>
+ <garnet-azimuth-offset></garnet-azimuth-offset>
 </section>
 </main>
 <footer>Original artwork and instrument code · Example catalogue is fictional · <a href="./LICENSE">MIT</a></footer>
