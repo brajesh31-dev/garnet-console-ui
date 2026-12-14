@@ -1,6 +1,17 @@
 # Garnet Console UI
 
+![Illustrated constellation reticle on a garnet lacquer finding plate](assets/sidereal-plate.svg)
+
 A browser-native astronomy workstation with original lacquer, brass, and etched reticle art. Three standalone instruments: Target Reel for coordinate lookup, Exposure Ledger for planning capture time, and Azimuth Offset for computing the shortest relative turn.
+
+[Live gallery](https://brajesh31-dev.github.io/garnet-console-ui/) · [Architecture](docs/ARCHITECTURE.md) · [Accessibility](docs/ACCESSIBILITY.md) · [Release guide](RELEASE.md)
+
+## Contents
+
+- [Try the gallery](#try-the-gallery)
+- [Integrate Target Reel](#integrate-target-reel)
+- [Install from GitHub Packages](#install-from-github-packages)
+- [Artwork notice](NOTICE.md)
 
 ## Try the gallery
 
@@ -50,3 +61,15 @@ CHROME_PATH=/path/to/chromium npm run test:browser
 The package checks install local tarballs without network access. No package registry, hosted site, or release is currently available.
 
 [Architecture](./docs/ARCHITECTURE.md) · [Accessibility](./docs/ACCESSIBILITY.md) · [Artwork notice](./NOTICE.md) · [MIT license](./LICENSE)
+
+## Install from GitHub Packages
+
+Authenticate the `@brajesh31-dev` namespace for the GitHub registry; select a standalone module or the umbrella.
+
+~~~sh
+npm install @brajesh31-dev/garnet-console-ui-target-reel
+npm install @brajesh31-dev/garnet-console-ui-exposure-ledger
+npm install @brajesh31-dev/garnet-console-ui-azimuth-offset
+~~~
+
+The optional umbrella is `@brajesh31-dev/garnet-console-ui`. Register in the browser, not in a server-rendering process. GitHub Packages is separate from public npm.
