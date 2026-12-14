@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#efdcce">
+<meta name="description" content="Original astronomy workstation controls with lacquer and brass detail, native input, and practical coordinate lookup.">
+<title>Garnet Console UI</title><link rel="stylesheet" href="./gallery.css"><script type="module" src="./target-reel/target-reel.js"></script>
+</head><body>
+<header class="mast">
+ <span class="kicker">GARNET CONSOLE · OBSERVATION WORKSTATION</span>
+ <h1>Garnet<br>Console</h1>
+ <p class="intro">A lacquered cabinet of browser-native instruments. Look up a target in an observing list and read right ascension and declination without changing stored coordinates.</p>
+ <svg class="signet" viewBox="0 0 110 110" aria-hidden="true"><path d="M55 4L103 31V79L55 105L7 79V31Z" fill="#7f4250" stroke="#4f2a37" stroke-width="2"/><path d="M55 13L95 35V75L55 96L15 75V35Z" fill="none" stroke="#e7bb95"/><circle cx="55" cy="54" r="27" fill="none" stroke="#e4b084"/><path d="M55 24V84M25 54H85M55 38L61 48L72 54L61 60L55 71L49 60L38 54L49 48Z" fill="none" stroke="#f2c89a" stroke-width="1.5"/></svg>
+</header>
+<main>
+<section aria-labelledby="reel-title">
+ <div class="entry-header"><div><div class="kicker">01 · TARGET REEL</div><h2 id="reel-title">Look up coordinates</h2></div><a href="./target-reel/">Standalone demo</a></div>
+ <garnet-target-reel target="vellum" precision="2"></garnet-target-reel>
+</section>
+<section class="notes" aria-labelledby="studies"><h2 id="studies">Observing notebook</h2><p>Proposed instruments, not yet implemented.</p>
+ <dl><dt>Exposure Ledger</dt><dd>Calculate the integration time and total wall-clock capture time for an exposure series.</dd>
+ <dt>Azimuth Offset</dt><dd>Find the shortest signed turn between two headings without changing either bearing.</dd></dl>
+</section>
+</main>
+<footer>Original artwork and instrument code · Example catalogue is fictional · <a href="./LICENSE">MIT</a></footer>
+</body></html>
