@@ -9,6 +9,8 @@
     "type": "git",
     "url": "https://github.com/brajesh31-dev/garnet-console-ui.git"
   },
+  "homepage": "https://brajesh31-dev.github.io/garnet-console-ui/",
+  "sideEffects": true,
   "exports": {
     ".": "./garnet-console-ui.js",
     "./target-reel": "./target-reel/target-reel.js",
@@ -21,12 +23,14 @@
     "exposure-ledger/exposure-ledger.js",
     "azimuth-offset/azimuth-offset.js",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "NOTICE.md"
   ],
   "engines": {
     "node": ">=22"
   },
   "scripts": {
+    "build": "node tools/build.mjs",
     "test": "node --test tests/contracts.test.mjs",
     "test:browser": "node tests/chromium.mjs",
     "test:packages": "node tests/packages.mjs"
