@@ -1,0 +1,24 @@
+{
+  "name": "@brajesh31-dev/garnet-console-ui-exposure-ledger",
+  "version": "1.0.0",
+  "description": "Frame series and readout overhead planner",
+  "type": "module",
+  "license": "MIT",
+  "author": "Brajesh Kumar",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/brajesh31-dev/garnet-console-ui.git",
+    "directory": "exposure-ledger"
+  },
+  "exports": {
+    ".": "./exposure-ledger.js"
+  },
+  "files": [
+    "exposure-ledger.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22"
+  }
+}
