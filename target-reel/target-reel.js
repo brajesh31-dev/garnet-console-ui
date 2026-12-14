@@ -186,7 +186,7 @@ export class TargetReel extends HTMLElement{
   if(this.target===previous)return;
   if(!this.#reduce.matches){
    this.#lock.getAnimations().forEach(a=>a.cancel());
-   this.#lock.animate([{r:"11",opacity:.9},{r:"20",opacity:0}],{duration:330,easing:"ease-out"});
+   this.#lock.animate([{r:"11px",opacity:.9},{r:"20px",opacity:0}],{duration:330,easing:"ease-out"});
   }
   const t=this.#find(id);this.#announce.textContent=`${t.label} selected.`;this.#emit("garnet-target",t);
  }
