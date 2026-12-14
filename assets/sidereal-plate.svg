@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="358" viewBox="0 0 1060 358" fill="none">
+<defs>
+ <linearGradient id="lacquer" x2=".3" y2="1"><stop stop-color="#582d44"/><stop offset=".60" stop-color="#351c2c"/><stop offset="1" stop-color="#241720"/></linearGradient>
+ <radialGradient id="reticle"><stop stop-color="#6c3549"/><stop offset="1" stop-color="#2b2030"/></radialGradient>
+ <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M0 32V0h32" stroke="#e1c49b" stroke-opacity=".1"/></pattern>
+</defs>
+<rect width="1060" height="358" rx="23" fill="#b29472"/><rect x="10" y="10" width="1040" height="338" rx="16" fill="url(#lacquer)"/>
+<rect x="19" y="19" width="1022" height="320" rx="13" fill="url(#grid)" stroke="#d7b784" stroke-width=".85"/>
+<g transform="translate(807 179)" stroke="#d6ae88">
+ <circle r="140" fill="#201722" stroke-width="1.4"/><circle r="129" fill="url(#reticle)" stroke-width="4" stroke-dasharray="1.5 5.25"/>
+ <circle r="111" opacity=".75"/><circle r="85" opacity=".4" stroke-dasharray="2 5"/><circle r="48" opacity=".43"/>
+ <path d="M0-118v236m-118-118h236M-79-79 79 79m0-158L-79 79" opacity=".35"/>
+ <path d="M-76 37-33-32l38 44 37-60 48 25M-41 63l26-12 37 18" stroke="#edb898" stroke-width="1.2" opacity=".8"/>
+ <path d="M-74 37l41-69m38 44 37-60m0 0 48 25" stroke="#f1e4a5" stroke-dasharray="5 6" opacity=".45"/>
+ <g fill="#fbddb3"><circle r="2.7" cx="-76" cy="37"/><circle r="3.7" cx="-33" cy="-32"/><circle r="2.4" cx="5" cy="12"/><circle r="4.2" cx="42" cy="-48"/><circle r="2" cx="90" cy="-23"/></g>
+ <circle cx="42" cy="-48" r="17" stroke="#f7d0a1" stroke-width="1.1"/>
+ <path d="M22-48h9m22 0h9m-20-20v8m0 24v8" stroke="#eeac84" stroke-width="2"/>
+</g>
+<path d="M62 90h63m-63 10h39m-39 182h86m-86 10h51" stroke="#deb47e" opacity=".64"/>
+<g fill="#f9dcb7"><text x="64" y="73" font-family="monospace" font-size="14" letter-spacing="4">GARNET OBSERVATORY / 03</text><text x="60" y="181" font-family="Georgia,serif" font-size="69">Finding Plate</text><text x="64" y="228" font-family="monospace" font-size="16" letter-spacing="3">TARGET / EXPOSURE / AZIMUTH</text></g>
+</svg>
