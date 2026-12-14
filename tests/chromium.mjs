@@ -61,7 +61,7 @@ try{
     throw Error('Page never loaded: '+path);
   };
   await cdp('Runtime.enable');await open('/');
-  assert.equal(await run("!!document.querySelector('garnet-target-reel')?.shadowRoot"),true);
+  assert.equal(await run("['target-reel','exposure-ledger','azimuth-offset'].every(n=>!!document.querySelector('garnet-'+n)?.shadowRoot)"),true);
   await open('/target-reel/');
   await cdp('Page.bringToFront');await cdp('Emulation.setFocusEmulationEnabled',{enabled:true});
   const setup=`window.reel=document.querySelector('garnet-target-reel');window.root=reel.shadowRoot;
@@ -130,8 +130,86 @@ try{
   assert.deepEqual(await run('drawn()'),['Wrap target','0.000 h','+0.000 °']);
   assert.equal(await run('reel.selected.ra'),23.9999);
   assert.equal(await run('events.length'),2);
+  const tapAt=async ([x,y])=>{
+    await cdp('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y,id:0}]});
+    await cdp('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+    await delay(75);
+  };
+  const locate=`el=>(el.scrollIntoView({block:'center'}),[el.getBoundingClientRect().x+el.offsetWidth/2,el.getBoundingClientRect().y+el.offsetHeight/2])`;
+  await open('/exposure-ledger/');
+  assert.equal(await run('!!customElements.get("garnet-exposure-ledger")&&!customElements.get("garnet-target-reel")'),true);
+  await run(`window.el=document.querySelector('garnet-exposure-ledger');window.eroot=el.shadowRoot;
+    window.frames=eroot.querySelector('[name=frames]');window.calc=[];
+    el.addEventListener('garnet-exposureplan',e=>calc.push([e.detail,e.bubbles,e.composed]));
+    window.locate=${locate};`);
+  assert.deepEqual(await run('el.result'),{integration:720,overhead:46,total:766});
+  assert.equal(await run('eroot.querySelector(".wall").textContent'),'12 m 46 s');
+  await run('el.plan={frames:5,exposure:12.5,gap:.5};frames.focus()');
+  assert.deepEqual(await run('el.result'),{integration:62.5,overhead:2,total:64.5});
+  assert.equal(await run('calc.length'),0);
+  await key('ArrowUp','ArrowUp',38);await key('Tab','Tab',9);
+  assert.deepEqual(await run('el.result'),{integration:75,overhead:2.5,total:77.5});
+  assert.deepEqual(await run('calc'),[[{plan:{frames:6,exposure:12.5,gap:.5},result:{integration:75,overhead:2.5,total:77.5}},true,true]]);
+  await run('el.plan={frames:1,exposure:18,gap:100};');
+  assert.deepEqual(await run('el.result'),{integration:18,overhead:0,total:18});
+  assert.equal(await run('(getComputedStyle(eroot.querySelector(".live")).transform,eroot.getAnimations().length)'),0);
+  assert.equal(await run('document.documentElement.scrollWidth<=innerWidth'),true);
+
+  await open('/azimuth-offset/');
+  assert.equal(await run('!!customElements.get("garnet-azimuth-offset")&&!customElements.get("garnet-exposure-ledger")'),true);
+  await run(`window.az=document.querySelector('garnet-azimuth-offset');window.aroot=az.shadowRoot;
+    window.swap=aroot.querySelector('button');window.compass=[];
+    window.locate=${locate};az.addEventListener('garnet-azimuthchange',e=>compass.push([e.detail,e.bubbles,e.composed]));`);
+  assert.equal(await run('az.offset'),25);
+  await tapAt(await run('locate(swap)'));
+  assert.equal(await run('az.offset'),-25);
+  assert.deepEqual(await run('compass'),[[{bearings:{from:17.5,to:352.5},offset:-25},true,true]]);
+  assert.match(await run('aroot.querySelector("output").value'),/Counterclockwise/);
+  assert.equal(await run('(az.bearings={from:-10,to:710},az.offset)'),0);
+  assert.deepEqual(await run('az.bearings'),{from:350,to:350});
+  assert.equal(await run('(az.bearings={from:0,to:180},az.offset)'),180);
+  assert.equal(await run('(az.bearings={from:180,to:0},az.offset)'),180);
+  assert.equal(await run('compass.length'),1);
+  assert.equal(await run('(getComputedStyle(aroot.querySelector(".needle")).transform,aroot.getAnimations().length)'),0);
+  assert.equal(await run('document.documentElement.scrollWidth<=innerWidth'),true);
+
+  await cdp('Emulation.setDeviceMetricsOverride',{width:1080,height:930,deviceScaleFactor:1,mobile:false});
+  await cdp('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'no-preference'}]});
+  await cdp('Emulation.setTouchEmulationEnabled',{enabled:false});
+  const photo=async(name)=>{
+    if(process.env.SCREENSHOT_DIR){
+      const {data}=await cdp('Page.captureScreenshot',{format:'png'});
+      await import('node:fs/promises').then(fs=>fs.writeFile(join(process.env.SCREENSHOT_DIR,name+".png"),Buffer.from(data,"base64")));
+    }
+  };
+  await open('/exposure-ledger/');
+  const eMotion=await run(`(()=>{
+    const el=document.querySelector('garnet-exposure-ledger'),m=el.shadowRoot.querySelector('.live');
+    const read=()=>getComputedStyle(m).transform;
+    const first=read();el.plan={frames:5,exposure:10,gap:15};read();
+    const travel=m.getAnimations().find(a=>a.transitionProperty==='transform');
+    if(!travel)return [];
+    travel.pause();travel.currentTime=155;const middle=read();travel.finish();
+    return [first,middle,read()];
+  })()`);
+  assert.equal(new Set(eMotion).size,3);
+  await photo('garnet-exposure');
+
+  await open('/azimuth-offset/');
+  const aMotion=await run(`(()=>{
+    const az=document.querySelector('garnet-azimuth-offset'),root=az.shadowRoot,m=root.querySelector('.needle');
+    const read=()=>getComputedStyle(m).transform;
+    const first=read();root.querySelector('button').click();read();
+    const travel=m.getAnimations().find(a=>a.transitionProperty==='transform');
+    const flash=root.querySelector('.signal').getAnimations()[0];
+    if(!travel||!flash)return null;
+    travel.pause();travel.currentTime=200;const half=read();travel.finish();const last=read();flash.finish();
+    return [first,half,last];
+  })()`);
+  assert.equal(new Set(aMotion).size,3);
+  await photo('garnet-azimuth');
   assert.deepEqual(exceptions,[]);
-  console.log('Verified live gallery, isolated target lookup, native precision, immutable coordinates, keyboard, desktop preview/commit, touch cancel and commit, reduced motion.');
+  console.log('Verified live gallery, isolated target lookup, native precision, immutable coordinates, keyboard, desktop preview/commit, touch cancel and commit, exposure and bearing math, helper motion, and reduced motion.');
 }finally{
   ws?.close();
   if(chrome.exitCode===null)chrome.kill();
