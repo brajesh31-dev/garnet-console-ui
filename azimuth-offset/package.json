@@ -1,0 +1,24 @@
+{
+  "name": "@brajesh31-dev/garnet-console-ui-azimuth-offset",
+  "version": "1.0.0",
+  "description": "Shortest signed azimuth-turn calculator",
+  "type": "module",
+  "license": "MIT",
+  "author": "Brajesh Kumar",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/brajesh31-dev/garnet-console-ui.git",
+    "directory": "azimuth-offset"
+  },
+  "exports": {
+    ".": "./azimuth-offset.js"
+  },
+  "files": [
+    "azimuth-offset.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22"
+  }
+}
