@@ -2,16 +2,22 @@
 
 ![Illustrated constellation reticle on a garnet lacquer finding plate](assets/sidereal-plate.svg)
 
-A browser-native astronomy workstation with original lacquer, brass, and etched reticle art. Three standalone instruments: Target Reel for coordinate lookup, Exposure Ledger for planning capture time, and Azimuth Offset for computing the shortest relative turn.
+**Three browser-native instruments for a fictional observing notebook.** Browse example coordinates, calculate the duration of an exposure series, and compare two angular readings. The original garnet lacquer, brass and etched reticle scenes are illustrative; all control state remains available independently of the art.
+
+[![Live gallery](https://img.shields.io/badge/GitHub%20Pages-observing%20desk-723b4e)](https://brajesh31-dev.github.io/garnet-console-ui/) [![GitHub release](https://img.shields.io/github/v/release/brajesh31-dev/garnet-console-ui)](https://github.com/brajesh31-dev/garnet-console-ui/releases) [![MIT](https://img.shields.io/badge/license-MIT-b89762)](LICENSE)
 
 [Live gallery](https://brajesh31-dev.github.io/garnet-console-ui/) · [Architecture](docs/ARCHITECTURE.md) · [Accessibility](docs/ACCESSIBILITY.md) · [Release guide](RELEASE.md)
 
 ## Contents
 
 - [Try the gallery](#try-the-gallery)
+- [🎛️ Instrument rack](#instrument-rack)
 - [Integrate Target Reel](#integrate-target-reel)
+- [Plan a capture series](#plan-a-capture-series)
+- [Compare bearings](#compare-bearings)
+- [Test locally](#test-locally)
 - [Install from GitHub Packages](#install-from-github-packages)
-- [Artwork notice](NOTICE.md)
+- [Community and source](#community-and-source)
 
 ## Try the gallery
 
@@ -22,6 +28,16 @@ python3 -m http.server 8000
 ```
 
 The included targets are fictional examples, not an astronomical catalogue. The polar chart is an illustration and should not be used for pointing a telescope.
+
+## Instrument rack
+
+| Instrument | Task | Standalone |
+| --- | --- | --- |
+| Target Reel | Choose a fictional coordinate record while retaining full precision | [Open the reel](target-reel/index.html) |
+| Exposure Ledger | Count actual frame integration plus gaps between frames | [Open the ledger](exposure-ledger/index.html) |
+| Azimuth Offset | Compare relative angle direction across the circular zero | [Open the angle display](azimuth-offset/index.html) |
+
+Take the [short walkthrough](QUICKSTART.md) or use the [interactive observing card](examples/observing-card/index.html). The card stores no values and receives only accepted catalogue selection and exposure events; a reticle draft isn't a committed selection.
 
 ## Integrate Target Reel
 
@@ -58,7 +74,7 @@ npm run test:packages
 CHROME_PATH=/path/to/chromium npm run test:browser
 ```
 
-The package checks install local tarballs without network access. No package registry, hosted site, or release is currently available.
+The package checks install local tarballs without network access. The existing [v1.0.0 release](https://github.com/brajesh31-dev/garnet-console-ui/releases/tag/v1.0.0) supplies four tarballs, a source ZIP, and checksums. The GitHub Packages and tag-backed delivery paths were verified separately by their original workflows. Pages is a moving deployment; public npm remains separate. See [Verification](docs/VERIFICATION.md).
 
 [Architecture](./docs/ARCHITECTURE.md) · [Accessibility](./docs/ACCESSIBILITY.md) · [Artwork notice](./NOTICE.md) · [MIT license](./LICENSE)
 
@@ -67,9 +83,13 @@ The package checks install local tarballs without network access. No package reg
 Authenticate the `@brajesh31-dev` namespace for the GitHub registry; select a standalone module or the umbrella.
 
 ~~~sh
-npm install @brajesh31-dev/garnet-console-ui-target-reel
-npm install @brajesh31-dev/garnet-console-ui-exposure-ledger
-npm install @brajesh31-dev/garnet-console-ui-azimuth-offset
+npm install @brajesh31-dev/garnet-console-ui-target-reel@1.0.0
+npm install @brajesh31-dev/garnet-console-ui-exposure-ledger@1.0.0
+npm install @brajesh31-dev/garnet-console-ui-azimuth-offset@1.0.0
 ~~~
 
 The optional umbrella is `@brajesh31-dev/garnet-console-ui`. Register in the browser, not in a server-rendering process. GitHub Packages is separate from public npm.
+
+## Community and source
+
+Start at the [documentation index](docs/README.md). Read [Contributor guide](CONTRIBUTING.md), [Code of Conduct](CODE_OF_CONDUCT.md), [Support](SUPPORT.md), and [Security](SECURITY.md). The original artwork is by [Brajesh Kumar](AUTHORS.md) under [MIT](LICENSE); retain [Notice](NOTICE.md). This is a fictional planning UI, not wayfinding or telescope pointing. See [Privacy](PRIVACY.md) and [Limitations](DISCLAIMER.md).
