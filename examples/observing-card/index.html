@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Garnet Console · Observing card</title>
+<style>
+:root{color-scheme:dark;background:#30252d;color:#f9e5c9;font:1rem/1.55 system-ui,sans-serif}
+main{max-width:68rem;margin:0 auto;padding:1.1rem}
+a{color:#ffd29e}
+.desk{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,23rem),1fr));align-items:start}
+.card{padding:1rem;border:1px solid #a87465;background:#482f3b;border-radius:.5rem}
+button{min-height:2.75rem;font:inherit}
+button:focus-visible{outline:3px solid #ffe2a9}
+</style>
+</head>
+<body>
+<main>
+<p><a href="../../index.html">Garnet Console gallery</a> · <a href="../../docs/API.md">Component API</a></p>
+<h1>Fictional observing card</h1>
+<p>Choose a demonstration entry or update the exposure series. This example reads accepted model values, not reticle previews. It does not send data or connect to a camera or telescope.</p>
+<section class="desk" aria-label="Two local observing controls">
+<garnet-target-reel></garnet-target-reel>
+<garnet-exposure-ledger></garnet-exposure-ledger>
+</section>
+<section class="card" aria-label="Observation summary">
+<h2>Current card</h2>
+<p id="record"></p>
+<p id="series"></p>
+<p id="log" role="status">No native edits yet.</p>
+<button id="fixture" type="button">Load a four-frame plan</button>
+</section>
+</main>
+<script type="module">
+import '../../target-reel/target-reel.js';
+import '../../exposure-ledger/exposure-ledger.js';
+const reel=document.querySelector('garnet-target-reel');
+const ledger=document.querySelector('garnet-exposure-ledger');
+const record=document.querySelector('#record');
+const series=document.querySelector('#series');
+const log=document.querySelector('#log');
+function update(){
+  const chosen=reel.selected;
+  record.textContent=chosen?'Selected example: '+chosen.label+'.':'No selected example.';
+  const result=ledger.result;
+  series.textContent='Integration: '+result.integration.toFixed(1)+' s; overhead: '+result.overhead.toFixed(1)+' s; total: '+result.total.toFixed(1)+' s.';
+}
+reel.addEventListener('garnet-target',()=>{
+  update();
+  log.textContent='Catalogue selection committed.';
+});
+ledger.addEventListener('garnet-exposureplan',()=>{
+  update();
+  log.textContent='Native exposure plan changed.';
+});
+document.querySelector('#fixture').addEventListener('click',()=>{
+  ledger.plan={frames:4,exposure:12.5,gap:1.5};
+  update();
+  log.textContent='Demonstration plan loaded.';
+});
+update();
+</script>
+</body>
+</html>
