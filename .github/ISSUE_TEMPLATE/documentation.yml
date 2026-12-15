@@ -1,0 +1,27 @@
+name: Documentation report
+description: Report a broken example, source path, or unclear unit
+body:
+  - type: markdown
+    attributes:
+      value: Use fictional data and omit private locations, records and credentials.
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: "Link the precise file and heading."
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps or task
+      description: "What were you trying?"
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected result
+      description: "What outcome or definition needs correction?"
+    validations:
+      required: true
