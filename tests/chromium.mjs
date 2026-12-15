@@ -91,13 +91,18 @@ try{
   assert.deepEqual(await run('drawn()'),['Halo Spur','22.123 h','−55.542 °']);
   assert.equal(await run('(window.copy=reel.selected,copy.ra=0,reel.selected.ra)'),22.123);
   await run("reel.target='vellum';events.length=0;scrollChart()");
-  const mouse=async(type,[x,y],buttons)=>cdp('Input.dispatchMouseEvent',{type,x,y,button:type==='mouseMoved'?'none':'left',buttons,clickCount:1});
+  await run('new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))');
+  const mouse=async(type,[x,y],buttons)=>cdp('Input.dispatchMouseEvent',{type,x,y,button:buttons||type==='mouseReleased'?'left':'none',buttons,clickCount:1});
+  await mouse('mouseMoved',await run('pos("reed")'),0);
   await mouse('mousePressed',await run('pos("reed")'),1);
   assert.equal(await run('reel.target'),'vellum');
   assert.equal(await run('drawn()[0]'),'Reed Arc');
   assert.deepEqual(await run('events'),[['garnet-preview','reed',true,true]]);
-  await mouse('mouseMoved',await run('pos("lace")'),1);
-  await run('new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))');
+  for(let frame=0;frame<12;frame++){
+    await mouse('mouseMoved',await run('pos("lace")'),1);
+    await run('new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))');
+    if(await run('drawn()[0]')==='Lace Meridian')break;
+  }
   assert.equal(await run('drawn()[0]'),'Lace Meridian');
   await mouse('mouseReleased',await run('pos("lace")'),0);
   assert.equal(await run('reel.target'),'lace');
