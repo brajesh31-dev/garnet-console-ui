@@ -5,7 +5,7 @@ import {tmpdir} from 'node:os';
 import {join,resolve,sep} from 'node:path';
 import assert from 'node:assert/strict';
 
-const root=resolve('.');
+const root=resolve(process.env.GARNET_SITE||'.');
 const browser=process.env.CHROME_PATH||process.env.CHROMIUM_BIN||'chromium';
 const profile=await mkdtemp(join(tmpdir(),'garnet-browser-'));
 const delay=ms=>new Promise(r=>setTimeout(r,ms));
@@ -208,6 +208,15 @@ try{
   })()`);
   assert.equal(new Set(aMotion).size,3);
   await photo('garnet-azimuth');
+  await open('/examples/observing-card/');
+  assert.equal(await run("document.querySelector('#log').textContent"),'No native edits yet.');
+  await run("document.querySelector('#fixture').click()");
+  assert.equal(await run("document.querySelector('#series').textContent"),'Integration: 50.0 s; overhead: 4.5 s; total: 54.5 s.');
+  assert.equal(await run("document.querySelector('#log').textContent"),'Demonstration plan loaded.');
+  await run("document.querySelector('garnet-exposure-ledger').shadowRoot.querySelector('[name=frames]').focus()");
+  await key('ArrowUp','ArrowUp',38);await key('Tab','Tab',9);
+  assert.equal(await run("document.querySelector('#series').textContent"),'Integration: 62.5 s; overhead: 6.0 s; total: 68.5 s.');
+  assert.equal(await run("document.querySelector('#log').textContent"),'Native exposure plan changed.');
   assert.deepEqual(exceptions,[]);
   console.log('Verified live gallery, isolated target lookup, native precision, immutable coordinates, keyboard, desktop preview/commit, touch cancel and commit, exposure and bearing math, helper motion, and reduced motion.');
 }finally{
