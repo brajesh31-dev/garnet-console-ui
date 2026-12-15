@@ -29,3 +29,5 @@ test("independent and umbrella manifests package local runnable exports",async()
     assert.equal(await read(dir+"LICENSE"),license);
   }
 });
+
+import './docs.test.mjs';
