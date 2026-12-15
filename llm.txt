@@ -1,9 +1,3 @@
-# Garnet Console UI
-Three independent browser-native astronomy-planning instruments. Sample catalogue and illustrations are fictional and not telescope-control data.
+# Garnet Console documentation
 
-- [Usage and install](README.md)
-- [Architecture](docs/ARCHITECTURE.md)
-- [Accessibility](docs/ACCESSIBILITY.md)
-- [Target Reel](target-reel/README.md)
-- [Exposure Ledger](exposure-ledger/README.md)
-- [Azimuth Offset](azimuth-offset/README.md)
+See the maintained [llms.txt](llms.txt) index. This legacy path remains supported.
