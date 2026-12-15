@@ -1,0 +1,27 @@
+name: Accessibility report
+description: Report keyboard, touch, announcement or motion barriers
+body:
+  - type: markdown
+    attributes:
+      value: Use fictional data and omit private locations, records and credentials.
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: "Which component, browser and assistive technology?"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps or task
+      description: "What were the steps and motion or zoom setting?"
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected result
+      description: "Which value or operation was inaccessible?"
+    validations:
+      required: true
