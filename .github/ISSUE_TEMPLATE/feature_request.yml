@@ -1,0 +1,27 @@
+name: Feature request
+description: Describe a useful browser task not yet supported
+body:
+  - type: markdown
+    attributes:
+      value: Use fictional data and omit private locations, records and credentials.
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: "What user task is missing?"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps or task
+      description: "Which original instrument comes closest?"
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected result
+      description: "How should the new behavior work with native input and reduced motion?"
+    validations:
+      required: true
