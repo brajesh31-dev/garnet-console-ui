@@ -1,9 +1,12 @@
 # Garnet Console UI
-Three independent browser-native astronomy-planning instruments. Sample catalogue and illustrations are fictional and not telescope-control data.
 
-- [Usage and install](README.md)
+> Three independent browser-native instruments for a fictional observing notebook. Native state, not artwork, is authoritative.
+
+- [Documentation index](docs/README.md)
+- [Quickstart](QUICKSTART.md)
+- [API](docs/API.md)
+- [Integration](docs/INTEGRATION.md)
+- [Observing calculations](docs/OBSERVING-CALCULATIONS.md)
 - [Architecture](docs/ARCHITECTURE.md)
 - [Accessibility](docs/ACCESSIBILITY.md)
-- [Target Reel](target-reel/README.md)
-- [Exposure Ledger](exposure-ledger/README.md)
-- [Azimuth Offset](azimuth-offset/README.md)
+- [Verification](docs/VERIFICATION.md)
